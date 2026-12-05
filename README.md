@@ -100,7 +100,14 @@ Your URL is `https://claude-custom-mcp.<your-subdomain>.workers.dev`. Put it in 
 ### 3. Start the agent
 
 ```sh
-cd termux && ./start.sh      # or: npm start
+cd termux && ./start.sh
+```
+
+If that fails (for example `Permission denied`), use one of these instead. `sh start.sh` also keeps Termux awake; `npm start` works on any system.
+
+```sh
+sh start.sh
+npm start
 ```
 
 Wait for **`Tunnel URL sent to Worker`**.
