@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 392" width="900" height="392" role="img" aria-label="Yang terjadi saat Claude memanggil tool">
+<title>Yang terjadi saat Claude memanggil tool</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b98a8"/></marker></defs>
+<rect width="900" height="392" rx="14" fill="#0f1419"/>
+<text x="450" y="30" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b98a8" text-anchor="middle">Yang terjadi saat Claude memanggil tool</text>
+<rect x="70" y="48" width="120" height="34" rx="8" fill="#1a212b" stroke="#d97757" stroke-width="2"/>
+<text x="130" y="70" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#e6edf3" text-anchor="middle">Claude</text>
+<line x1="130" y1="82" x2="130" y2="372" stroke="#2d3744" stroke-width="2" stroke-dasharray="4 5"/>
+<rect x="390" y="48" width="120" height="34" rx="8" fill="#1a212b" stroke="#f6821f" stroke-width="2"/>
+<text x="450" y="70" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#e6edf3" text-anchor="middle">Worker</text>
+<line x1="450" y1="82" x2="450" y2="372" stroke="#2d3744" stroke-width="2" stroke-dasharray="4 5"/>
+<rect x="710" y="48" width="120" height="34" rx="8" fill="#1a212b" stroke="#3fb950" stroke-width="2"/>
+<text x="770" y="70" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#e6edf3" text-anchor="middle">Agent</text>
+<line x1="770" y1="82" x2="770" y2="372" stroke="#2d3744" stroke-width="2" stroke-dasharray="4 5"/>
+<line x1="134" y1="120" x2="446" y2="120" stroke="#8b98a8" stroke-width="2" marker-end="url(#a)"/>
+<text x="290.0" y="112" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="middle">tools/call + access token</text>
+<circle cx="154" cy="108" r="10" fill="#8b98a8"/>
+<text x="154" y="112" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#0f1419" text-anchor="middle">1</text>
+<path d="M454 161 h44 v28 h-52" fill="none" stroke="#8b98a8" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="516" cy="175" r="10" fill="#8b98a8"/>
+<text x="516" y="179" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#0f1419" text-anchor="middle">2</text>
+<text x="534" y="180" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start">cek token, cari URL tunnel</text>
+<line x1="454" y1="235" x2="766" y2="235" stroke="#8b98a8" stroke-width="2" marker-end="url(#a)"/>
+<text x="610.0" y="227" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="middle">POST /call + TERMUX_KEY</text>
+<circle cx="474" cy="223" r="10" fill="#8b98a8"/>
+<text x="474" y="227" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#0f1419" text-anchor="middle">3</text>
+<path d="M766 276 h-44 v28 h52" fill="none" stroke="#8b98a8" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="704" cy="290" r="10" fill="#8b98a8"/>
+<text x="704" y="294" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#0f1419" text-anchor="middle">4</text>
+<text x="686" y="295" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="end">menjalankan tool</text>
+<line x1="766" y1="335" x2="454" y2="335" stroke="#8b98a8" stroke-width="2" marker-end="url(#a)"/>
+<text x="610.0" y="327" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="middle">hasil</text>
+<circle cx="474" cy="323" r="10" fill="#8b98a8"/>
+<text x="474" y="327" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#0f1419" text-anchor="middle">5</text>
+<line x1="446" y1="365" x2="134" y2="365" stroke="#8b98a8" stroke-width="2" marker-end="url(#a)"/>
+<text x="290.0" y="357" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="middle">hasil tampil di chat</text>
+<circle cx="154" cy="353" r="10" fill="#8b98a8"/>
+<text x="154" y="357" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#0f1419" text-anchor="middle">6</text>
+</svg>
