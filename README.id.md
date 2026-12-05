@@ -5,6 +5,7 @@
 **Beri Claude tool yang berjalan di perangkatmu sendiri.**<br>
 Server [MCP](https://modelcontextprotocol.io) self-hosted yang dibuat untuk Claude: HP dengan Termux, Raspberry Pi, atau server rumah, tanpa membuka port.
 
+[![CI](https://github.com/vaeromon/claude-custom-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/vaeromon/claude-custom-mcp/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![Node.js 20.12+](https://img.shields.io/badge/node-%E2%89%A520.12-339933?logo=nodedotjs&logoColor=white)
 ![Cloudflare Workers free plan](https://img.shields.io/badge/Cloudflare-Workers%20free%20plan-F6821F?logo=cloudflare&logoColor=white)
@@ -39,7 +40,7 @@ Server [MCP](https://modelcontextprotocol.io) self-hosted yang dibuat untuk Clau
 
 ```sh
 pkg install nodejs cloudflared git
-git clone https://github.com/<you>/claude-custom-mcp && cd claude-custom-mcp/termux
+git clone https://github.com/vaeromon/claude-custom-mcp && cd claude-custom-mcp/termux
 npm run setup
 ```
 </details>
@@ -50,7 +51,7 @@ npm run setup
 Pasang Node.js 20.12+ dan [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/), lalu:
 
 ```sh
-git clone https://github.com/<you>/claude-custom-mcp && cd claude-custom-mcp/termux
+git clone https://github.com/vaeromon/claude-custom-mcp && cd claude-custom-mcp/termux
 npm run setup
 ```
 </details>
@@ -62,9 +63,9 @@ npm run setup
 <details open>
 <summary><b>Opsi A: tombol Deploy</b> (termudah)</summary>
 
-Ganti `<you>` dengan nama GitHub-mu, lalu klik:
+Klik untuk men-deploy salinanmu sendiri:
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/<you>/claude-custom-mcp/tree/main/worker)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/vaeromon/claude-custom-mcp/tree/main/worker)
 
 Isi `MCP_KEY` dan `TERMUX_KEY` saat diminta.
 </details>
