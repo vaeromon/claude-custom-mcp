@@ -17,6 +17,7 @@ export function createRegistrar(config, tools) {
     stop();
     const current = generation;
     let connected = false;
+    let warned = false;
 
     const send = async () => {
       let ok = false;
@@ -29,6 +30,11 @@ export function createRegistrar(config, tools) {
         });
         ok = response.ok;
         if (!ok) console.error(`Registration with Worker rejected: HTTP ${response.status}`);
+        else if (!warned) {
+          const { rejected = [] } = await response.json().catch(() => ({}));
+          if (rejected.length) console.error(`Worker rejected tool definitions: ${rejected.join("; ")}`);
+          warned = true;
+        }
       } catch (error) {
         console.error(`Registration with Worker failed: ${error.message}`);
       }
