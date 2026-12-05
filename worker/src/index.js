@@ -1,3 +1,4 @@
+import { keyProblem } from "./core/config.js";
 import { handleMcp } from "./core/mcp.js";
 import { handleOAuth, requireToken } from "./core/oauth/index.js";
 import { handleRegister } from "./core/register.js";
@@ -8,9 +9,8 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
 
-    if (!env.MCP_KEY || !env.TERMUX_KEY) {
-      return new Response("MCP_KEY / TERMUX_KEY secrets are not set", { status: 500 });
-    }
+    const problem = keyProblem(env);
+    if (problem) return new Response(problem, { status: 500 });
 
     if (pathname === "/termux/register" && request.method === "POST") {
       return handleRegister(request, env);
