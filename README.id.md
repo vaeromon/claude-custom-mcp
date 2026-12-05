@@ -154,13 +154,16 @@ Pengaturan Worker ada di `worker/wrangler.jsonc` bagian `vars`. Kunci adalah sec
 
 | Nama | Lokasi | Default | Fungsi |
 |---|---|---|---|
-| `MCP_KEY` | Secret Worker | wajib | Kata sandi di halaman login, juga penanda tangan token. |
-| `TERMUX_KEY` | Secret Worker + `termux/.env` | wajib | Kunci bersama Worker dan agent. |
+| `MCP_KEY` | Secret Worker | wajib | Kata sandi di halaman login, juga penanda tangan token. Minimal 32 karakter. |
+| `TERMUX_KEY` | Secret Worker + `termux/.env` | wajib | Kunci bersama Worker dan agent. Minimal 32 karakter, berbeda dari `MCP_KEY`. |
 | `SERVER_NAME` | Var Worker | `claude-custom-mcp` | Nama di halaman login dan `serverInfo` MCP. |
 | `ALLOWED_REDIRECT_URIS` | Var Worker | callback Claude | Redirect URI OAuth yang boleh dipakai client, pisah koma. |
 | `TOOL_TIMEOUT_MS` | Var Worker | `15000` | Batas tunggu panggilan tool Termux. |
+| `MAX_RESULT_CHARS` | Var Worker | `100000` | Hasil tool terpanjang yang dikirim ke Claude; sisanya dipotong. |
 | `WORKER_URL` | `termux/.env` | wajib | URL Worker-mu. |
 | `PORT` | `termux/.env` | `3939` | Port lokal agent (hanya 127.0.0.1). |
+| `TOOL_TIMEOUT_MS` | `termux/.env` | `14000` | Agent menghentikan tool setelah selama ini. Buat lebih kecil dari nilai Worker. |
+| `MAX_CONCURRENT` | `termux/.env` | `4` | Jumlah panggilan tool bersamaan; selebihnya dijawab "sibuk". |
 
 <details>
 <summary><b>Pakai domain sendiri</b></summary>

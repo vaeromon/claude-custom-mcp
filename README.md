@@ -154,13 +154,16 @@ Worker settings live in `worker/wrangler.jsonc` under `vars`. Keys are secrets a
 
 | Name | Where | Default | Meaning |
 |---|---|---|---|
-| `MCP_KEY` | Worker secret | required | Password on the login page. Also signs tokens. |
-| `TERMUX_KEY` | Worker secret + `termux/.env` | required | Shared secret between Worker and agent. |
+| `MCP_KEY` | Worker secret | required | Password on the login page. Also signs tokens. At least 32 characters. |
+| `TERMUX_KEY` | Worker secret + `termux/.env` | required | Shared secret between Worker and agent. At least 32 characters, different from `MCP_KEY`. |
 | `SERVER_NAME` | Worker var | `claude-custom-mcp` | Name on the login page and in MCP `serverInfo`. |
 | `ALLOWED_REDIRECT_URIS` | Worker var | Claude callbacks | Comma-separated OAuth redirect URIs a client may use. |
 | `TOOL_TIMEOUT_MS` | Worker var | `15000` | Max wait for a Termux tool call. |
+| `MAX_RESULT_CHARS` | Worker var | `100000` | Longest tool result passed to Claude; the rest is cut. |
 | `WORKER_URL` | `termux/.env` | required | Your Worker's URL. |
 | `PORT` | `termux/.env` | `3939` | Local agent port (127.0.0.1 only). |
+| `TOOL_TIMEOUT_MS` | `termux/.env` | `14000` | Agent stops a tool after this long. Keep it below the Worker value. |
+| `MAX_CONCURRENT` | `termux/.env` | `4` | Tool calls the agent runs at once; more get "busy". |
 
 <details>
 <summary><b>Use your own domain</b></summary>
