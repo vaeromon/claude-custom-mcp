@@ -1,39 +1,40 @@
 import workerTools from "../tools/index.js";
-import { serverName } from "./config.js";
+import { maxResultChars, serverName } from "./config.js";
 import { readTermux, requestTermux } from "./termux.js";
+import { formatResult, sanitizeTool, sanitizeTools } from "./tools.js";
+import { checkArgs, isPlainObject } from "./validate.js";
 
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 
 const reply = (id, result) => Response.json({ jsonrpc: "2.0", id, result });
 const fail = (id, code, message) => Response.json({ jsonrpc: "2.0", id, error: { code, message } });
-const text = (value, isError = false) => ({
-  content: [{ type: "text", text: typeof value === "string" ? value : JSON.stringify(value, null, 2) }],
-  isError
-});
-const describe = ({ name, description, inputSchema }) => ({
-  name,
-  description,
-  inputSchema: inputSchema ?? { type: "object", properties: {} }
-});
 
-async function listTools(env) {
-  const local = workerTools.map(describe);
-  const taken = new Set(local.map((t) => t.name));
-  const remote = (await readTermux(env))?.tools ?? [];
-  return [...local, ...remote.filter((t) => !taken.has(t.name)).map(describe)];
+// Worker tools, validated once. Invalid or duplicate names are skipped, first one wins.
+const LOCAL = new Map();
+for (const tool of workerTools) {
+  const definition = sanitizeTool(tool);
+  if (!definition) console.warn(`Skipping Worker tool with invalid name: ${tool?.name}`);
+  else if (LOCAL.has(definition.name)) console.warn(`Duplicate Worker tool "${definition.name}" ignored`);
+  else LOCAL.set(definition.name, { definition, tool });
 }
 
-async function callTool(env, name, args) {
-  const local = workerTools.find((t) => t.name === name);
+async function remoteTools(env) {
+  const data = await readTermux(env).catch(() => null);
+  return sanitizeTools(data?.tools).tools.filter((t) => !LOCAL.has(t.name));
+}
+
+async function callTool(env, name, args, local) {
+  const max = maxResultChars(env);
   try {
-    if (local) return text(await local.handler(args, { env }));
-    const { result } = await requestTermux(env, "/call", {
-      method: "POST",
-      body: JSON.stringify({ name, args })
-    });
-    return text(result);
+    if (local) {
+      const problem = checkArgs(local.definition.inputSchema, args);
+      if (problem) return formatResult(`Invalid arguments for ${name}: ${problem}`, true, max);
+      return formatResult(await local.tool.handler(args, { env }), false, max);
+    }
+    const { result } = await requestTermux(env, "/call", { method: "POST", body: JSON.stringify({ name, args }) });
+    return formatResult(result, false, max);
   } catch (error) {
-    return text(`Failed to run ${name}: ${error.message}`, true);
+    return formatResult(`Failed to run ${name}: ${error.message}`, true, max);
   }
 }
 
@@ -42,10 +43,17 @@ export async function handleMcp(request, env) {
     return new Response(null, { status: 405, headers: { allow: "POST" } });
   }
 
-  const message = await request.json().catch(() => null);
-  if (!message || typeof message.method !== "string") return fail(null, -32600, "Invalid request");
+  let message;
+  try {
+    message = await request.json();
+  } catch {
+    return fail(null, -32700, "Parse error");
+  }
+  if (Array.isArray(message)) return fail(null, -32600, "Batch requests are not supported");
+  if (!isPlainObject(message) || typeof message.method !== "string") return fail(null, -32600, "Invalid request");
 
-  const { id, method, params = {} } = message;
+  const { id, method } = message;
+  const params = isPlainObject(message.params) ? message.params : {};
   if (id === undefined) return new Response(null, { status: 202 });
 
   switch (method) {
@@ -58,9 +66,17 @@ export async function handleMcp(request, env) {
     case "ping":
       return reply(id, {});
     case "tools/list":
-      return reply(id, { tools: await listTools(env) });
-    case "tools/call":
-      return reply(id, await callTool(env, params.name, params.arguments ?? {}));
+      return reply(id, { tools: [...[...LOCAL.values()].map((t) => t.definition), ...(await remoteTools(env))] });
+    case "tools/call": {
+      if (typeof params.name !== "string") return fail(id, -32602, "Missing tool name");
+      const args = params.arguments ?? {};
+      if (!isPlainObject(args)) return fail(id, -32602, "arguments must be an object");
+      const local = LOCAL.get(params.name);
+      if (!local && !(await remoteTools(env)).some((t) => t.name === params.name)) {
+        return fail(id, -32602, `Unknown tool: ${params.name}`);
+      }
+      return reply(id, await callTool(env, params.name, args, local));
+    }
     default:
       return fail(id, -32601, "Method not found");
   }
