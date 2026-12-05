@@ -1,0 +1,15 @@
+{
+  "name": "claude-custom-mcp",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted MCP server: Cloudflare Worker + OAuth gateway in front of tools running on your own device",
+  "license": "MIT",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "setup": "npm --prefix termux run setup --",
+    "agent": "npm --prefix termux start",
+    "dev": "npm --prefix worker run dev",
+    "deploy": "npm --prefix worker run deploy"
+  }
+}
