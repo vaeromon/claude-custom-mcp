@@ -1,0 +1,32 @@
+{
+  "name": "claude-custom-mcp",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+
+  // Default URL: https://<name>.<your-subdomain>.workers.dev
+  "workers_dev": true,
+  "preview_urls": false,
+
+  // Optional: serve from your own domain instead. The domain must be on your
+  // Cloudflare account and must not already have a DNS record for this name.
+  // Then set "workers_dev" to false.
+  // "routes": [{ "pattern": "mcp.example.com", "custom_domain": true }],
+
+  // Plain (non-secret) settings. Secrets MCP_KEY and TERMUX_KEY are set in the
+  // Cloudflare dashboard, never in this file.
+  "vars": {
+    // Name shown on the login page and reported to MCP clients.
+    "SERVER_NAME": "claude-custom-mcp"
+
+    // Comma-separated OAuth redirect URIs a client may register.
+    // Leave unset to allow only the official Claude callbacks.
+    // "ALLOWED_REDIRECT_URIS": "https://claude.ai/api/mcp/auth_callback,https://claude.com/api/mcp/auth_callback",
+
+    // Max time (ms) to wait for a Termux tool call. Default 15000.
+    // "TOOL_TIMEOUT_MS": "15000"
+  },
+
+  "build": { "command": "node scripts/gen-tools.js", "watch_dir": "scripts" },
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }]
+}

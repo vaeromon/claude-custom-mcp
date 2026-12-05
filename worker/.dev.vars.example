@@ -1,0 +1,5 @@
+# Local development (`npm run dev`): copy to .dev.vars
+# Also read by the "Deploy to Cloudflare" button to prompt for the secrets.
+# Generate values with: cd ../termux && npm run setup
+MCP_KEY=
+TERMUX_KEY=
