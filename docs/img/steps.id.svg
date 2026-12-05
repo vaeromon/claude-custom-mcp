@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 250" width="920" height="250" role="img" aria-label="Pasang dalam empat langkah">
+<title>Pasang dalam empat langkah</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b98a8"/></marker></defs>
+<rect width="920" height="250" rx="14" fill="#0f1419"/>
+<text x="460" y="34" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b98a8" text-anchor="middle">Pasang dalam empat langkah</text>
+<rect x="20" y="60" width="200" height="170" rx="12" fill="#1a212b" stroke="#2d3744" stroke-width="1.5"/>
+<circle cx="50" cy="92" r="16" fill="#3fb950"/>
+<text x="50" y="98" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f1419" text-anchor="middle">1</text>
+<text x="76" y="98" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start">Jalankan agent</text>
+<rect x="34" y="128" width="172" height="32" rx="7" fill="#0f1419" stroke="#2d3744"/>
+<text x="120.0" y="149" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="middle">npm run setup</text>
+<text x="120.0" y="188" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8b98a8" text-anchor="middle">menampilkan MCP_KEY dan</text>
+<text x="120.0" y="208" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8b98a8" text-anchor="middle">TERMUX_KEY</text>
+<line x1="223" y1="145" x2="244" y2="145" stroke="#8b98a8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="247" y="60" width="200" height="170" rx="12" fill="#1a212b" stroke="#2d3744" stroke-width="1.5"/>
+<circle cx="277" cy="92" r="16" fill="#f6821f"/>
+<text x="277" y="98" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f1419" text-anchor="middle">2</text>
+<text x="303" y="98" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start">Deploy Worker</text>
+<rect x="261" y="128" width="172" height="32" rx="7" fill="#0f1419" stroke="#2d3744"/>
+<text x="347.0" y="149" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="middle">wrangler deploy</text>
+<text x="347.0" y="188" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8b98a8" text-anchor="middle">isi kedua kunci sebagai</text>
+<text x="347.0" y="208" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8b98a8" text-anchor="middle">secret Worker</text>
+<line x1="450" y1="145" x2="471" y2="145" stroke="#8b98a8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="474" y="60" width="200" height="170" rx="12" fill="#1a212b" stroke="#2d3744" stroke-width="1.5"/>
+<circle cx="504" cy="92" r="16" fill="#3fb950"/>
+<text x="504" y="98" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f1419" text-anchor="middle">3</text>
+<text x="530" y="98" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start">Mulai agent</text>
+<rect x="488" y="128" width="172" height="32" rx="7" fill="#0f1419" stroke="#2d3744"/>
+<text x="574.0" y="149" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="middle">./start.sh</text>
+<text x="574.0" y="188" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8b98a8" text-anchor="middle">tunggu “Tunnel URL</text>
+<text x="574.0" y="208" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8b98a8" text-anchor="middle">sent to Worker”</text>
+<line x1="677" y1="145" x2="698" y2="145" stroke="#8b98a8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="701" y="60" width="200" height="170" rx="12" fill="#1a212b" stroke="#2d3744" stroke-width="1.5"/>
+<circle cx="731" cy="92" r="16" fill="#d97757"/>
+<text x="731" y="98" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f1419" text-anchor="middle">4</text>
+<text x="757" y="98" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start">Sambung Claude</text>
+<rect x="715" y="128" width="172" height="32" rx="7" fill="#0f1419" stroke="#2d3744"/>
+<text x="801.0" y="149" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="middle">…/mcp</text>
+<text x="801.0" y="188" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8b98a8" text-anchor="middle">tambah custom connector,</text>
+<text x="801.0" y="208" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8b98a8" text-anchor="middle">isi MCP_KEY</text>
+</svg>
