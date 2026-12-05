@@ -100,7 +100,14 @@ URL-mu: `https://claude-custom-mcp.<subdomain-kamu>.workers.dev`. Isikan ke `ter
 ### 3. Mulai agent
 
 ```sh
-cd termux && ./start.sh      # or: npm start
+cd termux && ./start.sh
+```
+
+Jika gagal (misalnya `Permission denied`), pakai salah satu ini. `sh start.sh` juga menjaga Termux tetap menyala; `npm start` jalan di sistem mana pun.
+
+```sh
+sh start.sh
+npm start
 ```
 
 Tunggu sampai muncul **`Tunnel URL sent to Worker`**.
