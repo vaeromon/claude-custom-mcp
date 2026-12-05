@@ -1,5 +1,9 @@
 # Local development (`npm run dev`): copy to .dev.vars
 # Also read by the "Deploy to Cloudflare" button to prompt for the secrets.
 # Generate values with: cd ../termux && npm run setup
+# Both must be 32+ characters and different from each other.
 MCP_KEY=
 TERMUX_KEY=
+
+# Local development only: lets the agent register an http:// URL (never set this in production).
+# ALLOW_INSECURE_TUNNEL=true

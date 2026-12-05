@@ -23,7 +23,10 @@
     // "ALLOWED_REDIRECT_URIS": "https://claude.ai/api/mcp/auth_callback,https://claude.com/api/mcp/auth_callback",
 
     // Max time (ms) to wait for a Termux tool call. Default 15000.
-    // "TOOL_TIMEOUT_MS": "15000"
+    // "TOOL_TIMEOUT_MS": "15000",
+
+    // Longest tool result (characters) passed back to Claude; the rest is cut. Default 100000.
+    // "MAX_RESULT_CHARS": "100000"
   },
 
   "build": { "command": "node scripts/gen-tools.js", "watch_dir": "scripts" },
