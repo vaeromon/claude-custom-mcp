@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { parseEnv } from "node:util";
 
 // Usage: npm run setup [-- --url https://your-worker.example.com] [-- --renew]
@@ -11,7 +11,7 @@ const urlArg = urlIndex >= 0 ? args[urlIndex + 1] : undefined;
 const file = new URL(".env", import.meta.url);
 const old = existsSync(file) ? parseEnv(readFileSync(file, "utf8")) : {};
 const generate = () => `mcp-${randomBytes(24).toString("hex")}`;
-const key = (value) => (!renew && value ? value : generate());
+const key = (value) => (!renew && value && value.length >= 32 ? value : generate());
 
 const workerUrl = urlArg || old.WORKER_URL || "";
 const output = [
@@ -23,6 +23,7 @@ const output = [
 ].join("\n");
 
 writeFileSync(file, output, { mode: 0o600 });
+chmodSync(file, 0o600); // "mode" above only applies to newly created files
 console.log(output);
 
 if (!workerUrl) {
