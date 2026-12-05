@@ -18,7 +18,7 @@ export async function handleOAuth(request, env) {
 
 export async function requireToken(request, env) {
   const [scheme, token] = (request.headers.get("authorization") ?? "").split(" ");
-  if (scheme === "Bearer" && (await verify(token, "access", env))) return null;
+  if (scheme?.toLowerCase() === "bearer" && (await verify(token, "access", env))) return null;
 
   const { origin } = new URL(request.url);
   return new Response("Unauthorized", {
