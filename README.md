@@ -5,6 +5,7 @@
 **Give Claude tools that run on your own device.**<br>
 A self-hosted [MCP](https://modelcontextprotocol.io) server built for Claude: phone with Termux, Raspberry Pi or home server, no open ports.
 
+[![CI](https://github.com/vaeromon/claude-custom-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/vaeromon/claude-custom-mcp/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![Node.js 20.12+](https://img.shields.io/badge/node-%E2%89%A520.12-339933?logo=nodedotjs&logoColor=white)
 ![Cloudflare Workers free plan](https://img.shields.io/badge/Cloudflare-Workers%20free%20plan-F6821F?logo=cloudflare&logoColor=white)
@@ -39,7 +40,7 @@ A self-hosted [MCP](https://modelcontextprotocol.io) server built for Claude: ph
 
 ```sh
 pkg install nodejs cloudflared git
-git clone https://github.com/<you>/claude-custom-mcp && cd claude-custom-mcp/termux
+git clone https://github.com/vaeromon/claude-custom-mcp && cd claude-custom-mcp/termux
 npm run setup
 ```
 </details>
@@ -50,7 +51,7 @@ npm run setup
 Install Node.js 20.12+ and [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/), then:
 
 ```sh
-git clone https://github.com/<you>/claude-custom-mcp && cd claude-custom-mcp/termux
+git clone https://github.com/vaeromon/claude-custom-mcp && cd claude-custom-mcp/termux
 npm run setup
 ```
 </details>
@@ -62,9 +63,9 @@ npm run setup
 <details open>
 <summary><b>Option A: Deploy button</b> (easiest)</summary>
 
-Replace `<you>` with your GitHub name, then click:
+Click to deploy your own copy:
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/<you>/claude-custom-mcp/tree/main/worker)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/vaeromon/claude-custom-mcp/tree/main/worker)
 
 Paste `MCP_KEY` and `TERMUX_KEY` when asked.
 </details>
