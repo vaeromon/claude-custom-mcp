@@ -1,12 +1,21 @@
 import { randomBytes } from "node:crypto";
 import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { parseEnv } from "node:util";
+import { workerUrlProblem } from "./lib/config.js";
 
 // Usage: npm run setup [-- --url https://your-worker.example.com] [-- --renew]
 const args = process.argv.slice(2);
 const renew = args.includes("--renew");
 const urlIndex = args.indexOf("--url");
 const urlArg = urlIndex >= 0 ? args[urlIndex + 1] : undefined;
+
+if (urlIndex >= 0) {
+  const problem = workerUrlProblem(urlArg);
+  if (problem) {
+    console.error(`--url: ${problem}`);
+    process.exit(1);
+  }
+}
 
 const file = new URL(".env", import.meta.url);
 const old = existsSync(file) ? parseEnv(readFileSync(file, "utf8")) : {};

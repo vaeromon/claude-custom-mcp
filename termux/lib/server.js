@@ -8,12 +8,20 @@ function authorized(header, key) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+const MAX_BODY_BYTES = 1_000_000;
+
+class BodyTooLarge extends Error {
+  constructor() {
+    super("Body too large");
+  }
+}
+
 async function readJson(request) {
   const chunks = [];
   let size = 0;
   for await (const chunk of request) {
     size += chunk.length;
-    if (size > 1_000_000) throw new Error("Body too large");
+    if (size > MAX_BODY_BYTES) throw new BodyTooLarge();
     chunks.push(chunk);
   }
   return JSON.parse(Buffer.concat(chunks).toString() || "{}");
@@ -47,10 +55,10 @@ export function startServer(config, tools) {
 
   const server = createServer(async (request, response) => {
     // Serialize first: if the body cannot be serialized (BigInt, circular), nothing was written yet.
-    const send = (status, body) => {
+    const send = (status, body, headers = {}) => {
       if (response.destroyed || response.headersSent) return;
       const payload = JSON.stringify(body);
-      response.writeHead(status, { "content-type": "application/json" });
+      response.writeHead(status, { "content-type": "application/json", ...headers });
       response.end(payload);
     };
 
@@ -84,7 +92,12 @@ export function startServer(config, tools) {
       send(404, { error: "Not found" });
     } catch (error) {
       try {
-        send(error instanceof SyntaxError ? 400 : 500, { error: String(error?.message ?? error) });
+        if (error instanceof BodyTooLarge) {
+          // Stop reading and close the connection so the rest of the body is not accepted.
+          send(413, { error: error.message }, { connection: "close" });
+        } else {
+          send(error instanceof SyntaxError ? 400 : 500, { error: String(error?.message ?? error) });
+        }
       } catch {
         response.destroy();
       }

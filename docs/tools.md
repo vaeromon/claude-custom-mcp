@@ -62,5 +62,10 @@ async handler({ url }, { signal }) {
 }
 ```
 
+Commands your tool spawns inherit the agent's environment, which no longer holds
+`TERMUX_KEY` or `MCP_KEY`. Still pass only what the command needs (for example
+`spawn(cmd, args, { env: { PATH: process.env.PATH } })`) and never build a shell
+command by joining untrusted strings; use `execFile`/`spawn` with an argument array.
+
 Long-running work does not fit this model. Start it in the background and return
 a job id, then add a second tool to check on it.
