@@ -33,7 +33,16 @@ able to trigger.
 ### Operating tips
 
 - Never commit `.env` or `.dev.vars`. Both are in `.gitignore`.
-- Restrict `ALLOWED_REDIRECT_URIS` to the clients you actually use.
+- Restrict `ALLOWED_REDIRECT_URIS` to the clients you actually use. Each entry
+  must be an `https://` URL (`http://` only for localhost) without credentials or
+  a `#fragment`; otherwise `/authorize` and `/register` return an error that names
+  the entry by position (never its value), and tool calls keep working.
+- `WORKER_URL` must be `https://` (`http://` only for localhost). The agent sends
+  `TERMUX_KEY` to it and refuses to start otherwise.
+- After startup the agent removes `TERMUX_KEY` and `MCP_KEY` from its environment,
+  so commands a tool spawns do not inherit them. A tool can still read
+  `termux/.env` from disk, so keep that file's permissions at `600` and do not
+  give tools access to it.
 - Write narrow tools (read one folder, send one kind of notification) instead of
   a general `run_command`, and validate every argument you use: the framework only
   checks `required` and top-level `type`.

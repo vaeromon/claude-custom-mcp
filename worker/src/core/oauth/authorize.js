@@ -7,7 +7,8 @@ const FIELDS = ["client_id", "redirect_uri", "response_type", "code_challenge", 
 
 export async function authorize(request, env) {
   const isPost = request.method === "POST";
-  const source = isPost ? await request.formData() : new URL(request.url).searchParams;
+  const source = isPost ? await request.formData().catch(() => null) : new URL(request.url).searchParams;
+  if (!source) return new Response("Invalid authorization request", { status: 400 });
   const params = Object.fromEntries(FIELDS.map((f) => [f, String(source.get(f) ?? "")]));
 
   const client = await verify(params.client_id, "client", env);
